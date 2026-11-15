@@ -1,0 +1,361 @@
+{
+  "info": {
+    "name": "JB Portfolio API",
+    "description": "Complete REST API collection for JB Portfolio CMS. Test in Postman directly with XAMPP at http://localhost/My-Portfolio/api.php",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "General & Full Bundle",
+      "item": [
+        {
+          "name": "Get Full Portfolio Bundle",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=all",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [{ "key": "resource", "value": "all" }]
+            }
+          }
+        },
+        {
+          "name": "Get All Site Settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=settings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [{ "key": "resource", "value": "settings" }]
+            }
+          }
+        },
+        {
+          "name": "Update Site Setting",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hero_subtitle\": \"Computer Science Student & Full Stack Developer\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=settings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [{ "key": "resource", "value": "settings" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Skills (My Advantages)",
+      "item": [
+        {
+          "name": "Get All Skills",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=skills",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [{ "key": "resource", "value": "skills" }]
+            }
+          }
+        },
+        {
+          "name": "Get Single Skill",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=skills&id=1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [
+                { "key": "resource", "value": "skills" },
+                { "key": "id", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Skill",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"React JS\",\n  \"percentage\": 45,\n  \"icon\": \"assets/advantages logo/hcj.png\",\n  \"sort_order\": 7,\n  \"is_active\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=skills",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [{ "key": "resource", "value": "skills" }]
+            }
+          }
+        },
+        {
+          "name": "Update Skill",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"percentage\": 80\n}"
+            },
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=skills&id=1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [
+                { "key": "resource", "value": "skills" },
+                { "key": "id", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Skill",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=skills&id=6",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [
+                { "key": "resource", "value": "skills" },
+                { "key": "id", "value": "6" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Featured Projects",
+      "item": [
+        {
+          "name": "Get All Projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=projects",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [{ "key": "resource", "value": "projects" }]
+            }
+          }
+        },
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Campus Connect\",\n  \"description\": \"Student collaboration and academic portal.\",\n  \"image\": \"assets/projects/project 1.png\",\n  \"link\": \"https://github.com/jajames-22\",\n  \"link_text\": \"View Project ➜\",\n  \"sort_order\": 6,\n  \"is_active\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=projects",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [{ "key": "resource", "value": "projects" }]
+            }
+          }
+        },
+        {
+          "name": "Update Project",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated project description for postman testing.\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=projects&id=1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [
+                { "key": "resource", "value": "projects" },
+                { "key": "id", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Project",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=projects&id=5",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [
+                { "key": "resource", "value": "projects" },
+                { "key": "id", "value": "5" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Testimonials",
+      "item": [
+        {
+          "name": "Get All Testimonials",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=testimonials",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [{ "key": "resource", "value": "testimonials" }]
+            }
+          }
+        },
+        {
+          "name": "Create Testimonial",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote\": \"Excellent problem solver with remarkable attention to detail.\",\n  \"author\": \"Graziella Saavedra\",\n  \"role\": \"Classmate\",\n  \"sort_order\": 4,\n  \"is_active\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=testimonials",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [{ "key": "resource", "value": "testimonials" }]
+            }
+          }
+        },
+        {
+          "name": "Update Testimonial",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote\": \"Updated quote via REST API\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=testimonials&id=1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [
+                { "key": "resource", "value": "testimonials" },
+                { "key": "id", "value": "1" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contact Messages",
+      "item": [
+        {
+          "name": "Get All Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=messages",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [{ "key": "resource", "value": "messages" }]
+            }
+          }
+        },
+        {
+          "name": "Submit Contact Message",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Tester\",\n  \"email\": \"tester@example.com\",\n  \"message\": \"Hello James! Testing your new portfolio API with Postman.\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=messages",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [{ "key": "resource", "value": "messages" }]
+            }
+          }
+        },
+        {
+          "name": "Mark Message As Read",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_read\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=messages&id=1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [
+                { "key": "resource", "value": "messages" },
+                { "key": "id", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Message",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/My-Portfolio/api.php?resource=messages&id=1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["My-Portfolio", "api.php"],
+              "query": [
+                { "key": "resource", "value": "messages" },
+                { "key": "id", "value": "1" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
