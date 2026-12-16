@@ -16,7 +16,7 @@ if (isset($_GET['delete'])) {
 // Handle Mark as Read / Unread
 if (isset($_GET['toggle_read'])) {
     $id = (int)$_GET['toggle_read'];
-    $db->prepare("UPDATE contact_messages SET is_read = NOT is_read WHERE id = ?")->execute([$id]);
+    $db->prepare("UPDATE contact_messages SET is_read = CASE WHEN is_read = 1 THEN 0 ELSE 1 END WHERE id = ?")->execute([$id]);
     header("Location: messages.php");
     exit;
 }

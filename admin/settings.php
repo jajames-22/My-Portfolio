@@ -13,12 +13,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         'footer_message', 'footer_credit'
     ];
 
-    $updateStmt = $db->prepare("INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = ?");
-
     foreach ($settingsKeys as $key) {
         if (isset($_POST[$key])) {
             $val = trim($_POST[$key]);
-            $updateStmt->execute([$key, $val, $val]);
+            upsertSetting($key, $val);
         }
     }
 
@@ -26,21 +24,21 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     if (!empty($_FILES['site_logo_file']['name'])) {
         $uploaded = uploadImage($_FILES['site_logo_file']);
         if ($uploaded) {
-            $updateStmt->execute(['site_logo', $uploaded, $uploaded]);
+            upsertSetting('site_logo', $uploaded);
         }
     }
 
     if (!empty($_FILES['hero_image_file']['name'])) {
         $uploaded = uploadImage($_FILES['hero_image_file']);
         if ($uploaded) {
-            $updateStmt->execute(['hero_image', $uploaded, $uploaded]);
+            upsertSetting('hero_image', $uploaded);
         }
     }
 
     if (!empty($_FILES['footer_logo_file']['name'])) {
         $uploaded = uploadImage($_FILES['footer_logo_file']);
         if ($uploaded) {
-            $updateStmt->execute(['footer_logo', $uploaded, $uploaded]);
+            upsertSetting('footer_logo', $uploaded);
         }
     }
 

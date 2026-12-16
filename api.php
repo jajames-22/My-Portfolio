@@ -168,7 +168,7 @@ switch ($resource) {
 
             $stmt = $db->prepare("INSERT INTO skills (name, percentage, icon, sort_order, is_active) VALUES (?, ?, ?, ?, ?)");
             $stmt->execute([$name, $percentage, $icon, $sortOrder, $isActive]);
-            $newId = (int)$db->lastInsertId();
+            $newId = getLastInsertId('skills');
 
             sendSuccess('Skill created successfully', ['id' => $newId, 'name' => $name, 'percentage' => $percentage], 201);
         } elseif ($method === 'PUT' || $method === 'PATCH') {
@@ -228,7 +228,7 @@ switch ($resource) {
 
             $stmt = $db->prepare("INSERT INTO projects (title, description, image, link, link_text, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?)");
             $stmt->execute([$title, $description, $image, $link, $linkText, $sortOrder, $isActive]);
-            $newId = (int)$db->lastInsertId();
+            $newId = getLastInsertId('projects');
 
             sendSuccess('Project created successfully', ['id' => $newId, 'title' => $title], 201);
         } elseif ($method === 'PUT' || $method === 'PATCH') {
@@ -288,7 +288,7 @@ switch ($resource) {
 
             $stmt = $db->prepare("INSERT INTO testimonials (quote, author, role, sort_order, is_active) VALUES (?, ?, ?, ?, ?)");
             $stmt->execute([$quote, $author, $role, $sortOrder, $isActive]);
-            $newId = (int)$db->lastInsertId();
+            $newId = getLastInsertId('testimonials');
 
             sendSuccess('Testimonial created successfully', ['id' => $newId, 'author' => $author], 201);
         } elseif ($method === 'PUT' || $method === 'PATCH') {
@@ -345,7 +345,7 @@ switch ($resource) {
 
             $stmt = $db->prepare("INSERT INTO education_experience (period, grid_class, content_html, sort_order, is_active) VALUES (?, ?, ?, ?, ?)");
             $stmt->execute([$period, $gridClass, $contentHtml, $sortOrder, $isActive]);
-            $newId = (int)$db->lastInsertId();
+            $newId = getLastInsertId('education_experience');
 
             sendSuccess('Education entry created', ['id' => $newId, 'period' => $period], 201);
         } elseif ($method === 'PUT' || $method === 'PATCH') {
@@ -402,7 +402,7 @@ switch ($resource) {
 
             $stmt = $db->prepare("INSERT INTO social_links (platform, url, icon, sort_order, is_active) VALUES (?, ?, ?, ?, ?)");
             $stmt->execute([$platform, $url, $icon, $sortOrder, $isActive]);
-            $newId = (int)$db->lastInsertId();
+            $newId = getLastInsertId('social_links');
 
             sendSuccess('Social link created', ['id' => $newId, 'platform' => $platform], 201);
         } elseif ($method === 'PUT' || $method === 'PATCH') {
@@ -482,17 +482,15 @@ switch ($resource) {
             }
         } elseif ($method === 'POST' || $method === 'PUT' || $method === 'PATCH') {
             // Allows updating key/value pair or bulk object { "hero_name": "...", "about_bio": "..." }
-            $upd = $db->prepare("INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = ?");
-
             if (isset($requestData['key']) && isset($requestData['value'])) {
-                $upd->execute([$requestData['key'], $requestData['value'], $requestData['value']]);
+                upsertSetting($requestData['key'], $requestData['value']);
                 sendSuccess('Setting updated', ['key' => $requestData['key'], 'value' => $requestData['value']]);
             } else {
                 $updatedKeys = [];
                 foreach ($requestData as $k => $v) {
                     if ($k !== '_method' && $k !== 'action' && $k !== 'resource') {
                         $vStr = is_array($v) ? json_encode($v) : (string)$v;
-                        $upd->execute([$k, $vStr, $vStr]);
+                        upsertSetting($k, $vStr);
                         $updatedKeys[] = $k;
                     }
                 }
@@ -530,7 +528,7 @@ switch ($resource) {
 
             $stmt = $db->prepare("INSERT INTO contact_messages (name, email, message, created_at) VALUES (?, ?, ?, NOW())");
             $stmt->execute([$name, $email, $message]);
-            $newId = (int)$db->lastInsertId();
+            $newId = getLastInsertId('contact_messages');
 
             sendSuccess('Your message has been sent successfully', ['id' => $newId], 201);
         } elseif ($method === 'PATCH' || $method === 'PUT') {

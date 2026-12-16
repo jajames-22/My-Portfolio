@@ -32,7 +32,8 @@ if (isset($_GET['action']) && isset($_GET['id'])) {
             }
         }
     } elseif ($action === 'toggle') {
-        $db->exec("UPDATE portfolio_sections SET is_active = NOT is_active WHERE id = $id");
+        $stmt = $db->prepare("UPDATE portfolio_sections SET is_active = CASE WHEN is_active = 1 THEN 0 ELSE 1 END WHERE id = ?");
+        $stmt->execute([$id]);
         setFlash('admin', 'Section visibility toggled!');
     }
 
