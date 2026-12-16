@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Arrange & Manage Sections';
-require_once __DIR__ . '/admin_header.php';
+require_once __DIR__ . '/auth_check.php';
 
 $db = getDb();
 
@@ -65,6 +65,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['update_sectio
 
 // Fetch all sections ordered by sort_order
 $sections = $db->query("SELECT * FROM portfolio_sections ORDER BY sort_order ASC")->fetchAll();
+require_once __DIR__ . '/admin_header.php';
 ?>
 
 <div class="page-header">

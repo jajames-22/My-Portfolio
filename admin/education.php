@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Manage Education & Experience';
-require_once __DIR__ . '/admin_header.php';
+require_once __DIR__ . '/auth_check.php';
 
 $db = getDb();
 
@@ -75,6 +75,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 }
 
 $entries = $db->query("SELECT * FROM education_experience ORDER BY sort_order ASC")->fetchAll();
+require_once __DIR__ . '/admin_header.php';
 ?>
 
 <div class="page-header">

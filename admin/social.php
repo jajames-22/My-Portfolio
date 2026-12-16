@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Manage Social Links';
-require_once __DIR__ . '/admin_header.php';
+require_once __DIR__ . '/auth_check.php';
 
 $db = getDb();
 
@@ -83,6 +83,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 }
 
 $links = $db->query("SELECT * FROM social_links ORDER BY sort_order ASC")->fetchAll();
+require_once __DIR__ . '/admin_header.php';
 ?>
 
 <div class="page-header">

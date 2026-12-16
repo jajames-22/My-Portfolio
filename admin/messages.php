@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Messages Inbox';
-require_once __DIR__ . '/admin_header.php';
+require_once __DIR__ . '/auth_check.php';
 
 $db = getDb();
 
@@ -35,6 +35,7 @@ if (isset($_GET['view'])) {
 }
 
 $messages = $db->query("SELECT * FROM contact_messages ORDER BY created_at DESC")->fetchAll();
+require_once __DIR__ . '/admin_header.php';
 ?>
 
 <div class="page-header">

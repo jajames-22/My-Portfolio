@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Site & Profile Settings';
-require_once __DIR__ . '/admin_header.php';
+require_once __DIR__ . '/auth_check.php';
 
 $db = getDb();
 
@@ -48,6 +48,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 }
 
 $s = getAllSettings();
+require_once __DIR__ . '/admin_header.php';
 ?>
 
 <div class="page-header">

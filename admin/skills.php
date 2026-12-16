@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Manage Skills (My Advantages)';
-require_once __DIR__ . '/admin_header.php';
+require_once __DIR__ . '/auth_check.php';
 
 $db = getDb();
 
@@ -86,6 +86,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
 // Fetch all skills
 $skills = $db->query("SELECT * FROM skills ORDER BY sort_order ASC")->fetchAll();
+require_once __DIR__ . '/admin_header.php';
 ?>
 
 <div class="page-header">

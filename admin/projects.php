@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Manage Featured Projects';
-require_once __DIR__ . '/admin_header.php';
+require_once __DIR__ . '/auth_check.php';
 
 $db = getDb();
 
@@ -85,6 +85,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 }
 
 $projects = $db->query("SELECT * FROM projects ORDER BY sort_order ASC")->fetchAll();
+require_once __DIR__ . '/admin_header.php';
 ?>
 
 <div class="page-header">
