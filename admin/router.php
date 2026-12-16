@@ -5,9 +5,7 @@
  * while keeping local XAMPP direct-file access intact.
  */
 
-if (ob_get_level() === 0) {
-    ob_start();
-}
+ob_start();
 
 $allowedPages = [
     'index.php',
