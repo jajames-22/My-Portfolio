@@ -10,7 +10,7 @@
       "use": "vercel-php@0.7.3"
     },
     {
-      "src": "admin/*.php",
+      "src": "admin/router.php",
       "use": "vercel-php@0.7.3"
     },
     {
@@ -37,11 +37,11 @@
     },
     {
       "src": "/admin/?",
-      "dest": "/admin/index.php"
+      "dest": "/admin/router.php?__admin_page=index.php"
     },
     {
       "src": "/admin/([a-zA-Z0-9_-]+\\.php)",
-      "dest": "/admin/$1"
+      "dest": "/admin/router.php?__admin_page=$1"
     },
     {
       "src": "/api\\.php(.*)",
