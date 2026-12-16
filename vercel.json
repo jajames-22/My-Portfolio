@@ -1,13 +1,59 @@
 {
-  "functions": {
-    "**/*.php": {
-      "runtime": "vercel-php@0.7.3"
+  "version": 2,
+  "builds": [
+    {
+      "src": "index.php",
+      "use": "vercel-php@0.7.3"
+    },
+    {
+      "src": "api.php",
+      "use": "vercel-php@0.7.3"
+    },
+    {
+      "src": "admin/*.php",
+      "use": "vercel-php@0.7.3"
+    },
+    {
+      "src": "styles.css",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "script.js",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "assets/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "admin/admin_style.css",
+      "use": "@vercel/static"
     }
-  },
-  "rewrites": [
-    { "source": "/admin", "destination": "/admin/index.php" },
-    { "source": "/admin/", "destination": "/admin/index.php" },
-    { "source": "/", "destination": "/index.php" }
+  ],
+  "routes": [
+    {
+      "src": "/(styles\\.css|script\\.js|assets/.*|admin/admin_style\\.css)",
+      "dest": "/$1"
+    },
+    {
+      "src": "/admin/?",
+      "dest": "/admin/index.php"
+    },
+    {
+      "src": "/admin/([a-zA-Z0-9_-]+\\.php)",
+      "dest": "/admin/$1"
+    },
+    {
+      "src": "/api\\.php(.*)",
+      "dest": "/api.php$1"
+    },
+    {
+      "src": "/index\\.php(.*)",
+      "dest": "/index.php$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.php"
+    }
   ]
 }
-
